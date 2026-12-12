@@ -1,0 +1,72 @@
+# 复制成 food-coach-app/.github/workflows/ci.yml 使用（新仓库，不是学习稿 food-coach/）。
+# 只跑离线测试：不用密钥、不调用真实模型、不花钱。第一次推到 GitHub 之前先看 README.md。
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:                      # 必须绿：你自己写的 tests/（每个闸门至少一条“改条件”测试）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q tests
+        env:
+          PYTHONPATH: backend
+      # 做完第 9 周 5.1–5.3（有了 backend/arch_check.py 和 backend/deps.json）之后，取消下面三行的注释：
+      # - name: 依赖方向检查（有越界导入就失败）
+      #   working-directory: backend
+      #   run: python -c "import arch_check as a, sys; v = a.check('.', 'food_coach', a.load_table('deps.json')); print(v); sys.exit(1 if v else 0)"
+
+  # ---- 以下两个作业默认关着。需要时取消注释，并先在本机用同样的命令跑通 ----
+  #
+  # 验收套件（week2_acceptance 等）依赖 v1 示例目录，不能直接放进这个仓库；
+  # 只有把它们导出成不依赖 v1 目录的版本（进度表里的待办）之后，才打开这个作业。
+  # 每个套件各带一个 allow_fail 开关：过一个闸门，只把那个套件的 allow_fail 改成 false。
+  #
+  # acceptance:
+  #   runs-on: ubuntu-latest
+  #   continue-on-error: ${{ matrix.allow_fail }}
+  #   strategy:
+  #     fail-fast: false
+  #     matrix:
+  #       include:
+  #         - { suite: week2_acceptance, allow_fail: true }    # C1：全绿是 29 passed
+  #         - { suite: week3a_acceptance, allow_fail: true }   # C2：28 passed
+  #         - { suite: week4_acceptance, allow_fail: true }    # C3：33 passed
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-python@v5
+  #       with: { python-version: "3.13" }
+  #     - run: python -m pip install -r requirements.txt
+  #     - run: python -m pytest -q tests/acceptance/${{ matrix.suite }}
+  #       env:
+  #         PYTHONPATH: backend
+  #
+  # 需要 Postgres 的测试（C4b 起）：先在本机用同样的镜像跑通，再打开。
+  # db-tests:
+  #   runs-on: ubuntu-latest
+  #   services:
+  #     postgres:
+  #       image: postgres:17
+  #       env:
+  #         POSTGRES_PASSWORD: ci-only-password
+  #         POSTGRES_DB: foodcoach_test
+  #       ports: ["5432:5432"]
+  #       options: >-
+  #         --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+  #   env:
+  #     FC_PG_DSN: postgresql://postgres:ci-only-password@127.0.0.1:5432/foodcoach_test
+  #     PYTHONPATH: backend
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-python@v5
+  #       with: { python-version: "3.13" }
+  #     - run: python -m pip install -r requirements.txt
+  #     - run: python -m pytest -q tests/db
