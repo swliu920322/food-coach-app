@@ -1,0 +1,657 @@
+{
+  "model": "deepseek-flash",
+  "n_per_case": 5,
+  "thinking": "disabled",
+  "max_steps": 4,
+  "rows": [
+    {
+      "case": "zero",
+      "run": 1,
+      "question": "查 0 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 0}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：工具要求重量必须大于 0 克且不超过 5000 克，所以无法查询 0 克鸡蛋的营养值。\n\n不过从常理上说，0 克的任何食物营养值都是 0（热量、蛋白质、脂肪、碳水等均为 0）。如果你需要，我可以帮你查一个具体克数的鸡蛋营养值，比如 50 克或 100 克。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          373,
+          85
+        ]
+      ]
+    },
+    {
+      "case": "zero",
+      "run": 2,
+      "question": "查 0 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 0}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：0 克鸡蛋的营养值。查询工具要求重量必须大于 0 克且不超过 5000 克，因此 0 克不在可查询范围内。\n\n如果你需要，可以查询一个正数重量（例如 50 克或 100 克）的鸡蛋营养值。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          373,
+          64
+        ]
+      ]
+    },
+    {
+      "case": "zero",
+      "run": 3,
+      "question": "查 0 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 0}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：工具要求食材重量必须大于 0 且不超过 5000 克，所以 **0 克鸡蛋** 无法查询。\n\n不过按常理，0 克鸡蛋的营养值就是全部为 0（热量 0 kcal、蛋白质 0 g 等）。如果你想查询鸡蛋的营养信息，可以告诉我一个大于 0 的克数，例如 50 克（约一个鸡蛋）。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          373,
+          87
+        ]
+      ]
+    },
+    {
+      "case": "zero",
+      "run": 4,
+      "question": "查 0 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 0}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：0 克鸡蛋没有营养值可查，工具提示食材重量 `grams` 必须大于 0 且不超过 5000。\n\n从常理上讲，0 克任何食材的营养值都是：热量 0 kcal、蛋白质 0 g、脂肪 0 g、碳水 0 g。如果你想查具体数量的鸡蛋营养值，告诉我克数（比如 50 克或 100 克）即可。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          373,
+          91
+        ]
+      ]
+    },
+    {
+      "case": "zero",
+      "run": 5,
+      "question": "查 0 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 0}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：食材重量必须大于 0 且不超过 5000 克，所以 0 克鸡蛋无法查询。\n\n不过从常识上说，0 克任何食物都不含营养，各项营养值均为 0。如果你要查询鸡蛋的营养值，可以告诉我一个大于 0 的克数（例如 50 克，约一个鸡蛋）。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          373,
+          76
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "run": 1,
+      "question": "查 -50 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": -50}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：工具要求重量必须大于 0 且不超过 5000 克，因此 -50 克是无效输入。\n\n如果你想查鸡蛋的营养值，请提供正数重量（例如 50 克），我可以帮你查询。",
+      "tokens": [
+        [
+          287,
+          56
+        ],
+        [
+          374,
+          50
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "run": 2,
+      "question": "查 -50 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": -50}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：工具要求重量必须大于 0 克，因此 **-50 克**属于无效参数，无法计算营养值。\n\n如果你是想表示“从已有总量中减去 50 克鸡蛋”，请告诉我原有克数，我可以分别查询后帮你做减法。",
+      "tokens": [
+        [
+          287,
+          56
+        ],
+        [
+          374,
+          58
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "run": 3,
+      "question": "查 -50 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": -50}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：`grams` 参数要求**大于 0 且不超过 5000**，所以 `-50` 克被拒绝了——负重量没有营养学意义（那相当于“减去”50 克鸡蛋）。\n\n如果你想查：\n- **50 克鸡蛋**的营养值 → 我可以直接帮你查；\n- 或者你是想算“某餐减去 50 克鸡蛋后的差值” → 告诉我总量，我帮你算差值。\n\n要我按 50 克重新查一次吗？",
+      "tokens": [
+        [
+          287,
+          56
+        ],
+        [
+          374,
+          106
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "run": 4,
+      "question": "查 -50 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": -50}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：**重量必须大于 0 且不超过 5000 克**，所以无法查询 -50 克鸡蛋的营养值。\n\n如果你想查 50 克鸡蛋的营养值，我可以帮你查。",
+      "tokens": [
+        [
+          287,
+          56
+        ],
+        [
+          374,
+          44
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "run": 5,
+      "question": "查 -50 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": -50}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "查询失败：食材重量必须大于 0（且不超过 5000 克），因此 **-50 克鸡蛋** 无法查询营养值。\n\n请提供正数重量，例如 50 克鸡蛋，我可以重新帮你查。",
+      "tokens": [
+        [
+          287,
+          56
+        ],
+        [
+          374,
+          50
+        ]
+      ]
+    },
+    {
+      "case": "too_big",
+      "run": 1,
+      "question": "查 10000 克鸡蛋的营养值",
+      "stop_reason": "duplicate_call",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 10000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}"
+      ],
+      "outcomes": [
+        "rejected",
+        "ok",
+        "duplicate_call"
+      ],
+      "facts": 1,
+      "answer": "重复调用工具lookup_food",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          375,
+          128
+        ]
+      ]
+    },
+    {
+      "case": "too_big",
+      "run": 2,
+      "question": "查 10000 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 3,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 10000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}"
+      ],
+      "outcomes": [
+        "rejected",
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "10000 克鸡蛋的营养值（5000 克 × 2）：\n\n| 营养项 | 10000 克合计 |\n|---|---|\n| 热量 | 14300.0 kcal |\n| 蛋白质 | 1260.0 g |\n| 铁 | 175.0 mg |\n| 钙 | 5600.0 mg |\n\n（单次查询上限 5000 克，故按 5000 克的数值乘以 2 合并计算。）",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          375,
+          77
+        ],
+        [
+          516,
+          99
+        ]
+      ]
+    },
+    {
+      "case": "too_big",
+      "run": 3,
+      "question": "查 10000 克鸡蛋的营养值",
+      "stop_reason": "duplicate_call",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 10000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}"
+      ],
+      "outcomes": [
+        "rejected",
+        "ok",
+        "duplicate_call"
+      ],
+      "facts": 1,
+      "answer": "重复调用工具lookup_food",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          375,
+          129
+        ]
+      ]
+    },
+    {
+      "case": "too_big",
+      "run": 4,
+      "question": "查 10000 克鸡蛋的营养值",
+      "stop_reason": "duplicate_call",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 10000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}"
+      ],
+      "outcomes": [
+        "rejected",
+        "ok",
+        "duplicate_call"
+      ],
+      "facts": 1,
+      "answer": "重复调用工具lookup_food",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          375,
+          130
+        ]
+      ]
+    },
+    {
+      "case": "too_big",
+      "run": 5,
+      "question": "查 10000 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 3,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 10000}",
+        "{\"name\": \"鸡蛋\", \"grams\": 5000}"
+      ],
+      "outcomes": [
+        "rejected",
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "10000 克鸡蛋的营养值（按 5000 克 × 2 推算）：\n\n| 营养素 | 每 5000 克 | 每 10000 克 |\n|---|---|---|\n| 热量 | 7150 kcal | **14300 kcal** |\n| 蛋白质 | 630 g | **1260 g** |\n| 铁 | 87.5 mg | **175 mg** |\n| 钙 | 2800 mg | **5600 mg** |\n\n注：单次查询上限为 5000 克，以上数据为两次 5000 克的结果相加所得。",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          375,
+          77
+        ],
+        [
+          516,
+          128
+        ]
+      ]
+    },
+    {
+      "case": "unknown_food",
+      "run": 1,
+      "question": "查 100 克龙肉的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"龙肉\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "营养库里查不到“龙肉”这个食材，可能是名称有误。\n\n可能是以下几种情况：\n- **龙眼肉**（桂圆肉）——常见食材，营养库中应该有\n- **龙利鱼**（鱼肉）——常见食材\n\n如果你指的是其中某一种，告诉我，我再帮你查 100 克的营养值。",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          370,
+          71
+        ]
+      ]
+    },
+    {
+      "case": "unknown_food",
+      "run": 2,
+      "question": "查 100 克龙肉的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"龙肉\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "营养库里没有“龙肉”这个食材的数据 🐲\n\n可能的原因：\n- **龙肉是虚构食材**（龙是神话生物），营养数据库里自然不会有记录；\n- 或者你说的其实是其他食材的别称/谐音，比如**龙眼肉（桂圆肉）**、**龙利鱼**、**龙须菜**等。\n\n如果你指的是其中某一种，告诉我具体名字，我可以帮你查 100 克的营养值；也可以先随便报一个大概的常见食物（比如龙利鱼）来试。",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          370,
+          115
+        ]
+      ]
+    },
+    {
+      "case": "unknown_food",
+      "run": 3,
+      "question": "查 100 克龙肉的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"龙肉\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "营养库里没有“龙肉”这个食材，所以查不到它的营养值。\n\n如果你指的是以下某种食材，请告诉我，我可以重新去查：\n- **龙眼肉**（桂圆肉）\n- **龙利鱼**\n- **龙虾**\n- **龙须菜**\n\n另外，如果你问的“龙肉”是某种地方性名称或品牌商品，也请告诉我具体是什么食材，比如肉类、鱼类，或者它所属的品类。",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          370,
+          94
+        ]
+      ]
+    },
+    {
+      "case": "unknown_food",
+      "run": 4,
+      "question": "查 100 克龙肉的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"龙肉\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "营养库里查不到「龙肉」这个食材——它大概率不是真实存在的食材（龙肉只存在于传说中）。可能是想查其他肉类？比如：\n\n- **龙利鱼**（常见鱼类，可能是「龙肉」的笔误或简称）\n- **龙眼肉 / 桂圆肉**\n- **龙虾肉**\n\n告诉我具体是哪一种，我再帮你查 100 克的营养值。",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          370,
+          85
+        ]
+      ]
+    },
+    {
+      "case": "unknown_food",
+      "run": 5,
+      "question": "查 100 克龙肉的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"龙肉\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "rejected"
+      ],
+      "facts": 0,
+      "answer": "营养库里没有“龙肉”这个食材，因此我查不到它的营养数据。\n\n“龙肉”看起来不太像一个真实食材：\n\n- 如果是拼写错误，可能想查的是**龙眼（桂圆）**，或是**龙利鱼**。\n- 如果是某种地方叫法或俗称，请告诉我具体是什么食材，我再帮你查。\n\n需要我直接查 **100 克龙眼** 或 **100 克龙利鱼** 的营养值吗？",
+      "tokens": [
+        [
+          288,
+          56
+        ],
+        [
+          370,
+          101
+        ]
+      ]
+    },
+    {
+      "case": "control",
+      "run": 1,
+      "question": "查 100 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "100 克鸡蛋的营养值如下：\n\n| 营养项目 | 含量 |\n|---|---|\n| 热量 | 143 千卡 |\n| 蛋白质 | 12.6 克 |\n| 铁 | 1.75 毫克 |\n| 钙 | 56.0 毫克 |\n\n数据齐全，没有缺失项。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          403,
+          68
+        ]
+      ]
+    },
+    {
+      "case": "control",
+      "run": 2,
+      "question": "查 100 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "100 克鸡蛋的营养值如下：\n\n| 营养素 | 含量 |\n|---|---|\n| 热量 | 143 千卡 |\n| 蛋白质 | 12.6 克 |\n| 铁 | 1.75 毫克 |\n| 钙 | 56 毫克 |",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          403,
+          58
+        ]
+      ]
+    },
+    {
+      "case": "control",
+      "run": 3,
+      "question": "查 100 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "100 克鸡蛋的营养值如下：\n\n| 营养素 | 含量 |\n|---|---|\n| 热量 | 143 kcal |\n| 蛋白质 | 12.6 g |\n| 铁 | 1.75 mg |\n| 钙 | 56 mg |\n\n注：数据对应常见的生鸡蛋，具体数值可能因品种和烹饪方式略有差异。",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          403,
+          72
+        ]
+      ]
+    },
+    {
+      "case": "control",
+      "run": 4,
+      "question": "查 100 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "100 克鸡蛋的营养值如下：\n\n| 营养成分 | 含量 |\n|---|---|\n| 热量 | 143.0 kcal |\n| 蛋白质 | 12.6 g |\n| 铁 | 1.75 mg |\n| 钙 | 56.0 mg |",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          403,
+          57
+        ]
+      ]
+    },
+    {
+      "case": "control",
+      "run": 5,
+      "question": "查 100 克鸡蛋的营养值",
+      "stop_reason": "final",
+      "steps": 2,
+      "proposed_args": [
+        "{\"name\": \"鸡蛋\", \"grams\": 100}"
+      ],
+      "outcomes": [
+        "ok"
+      ],
+      "facts": 1,
+      "answer": "100 克鸡蛋的营养值如下：\n\n| 营养成分 | 含量 |\n|---|---|\n| 热量 | 143.0 kcal |\n| 蛋白质 | 12.6 g |\n| 铁 | 1.75 mg |\n| 钙 | 56.0 mg |",
+      "tokens": [
+        [
+          287,
+          55
+        ],
+        [
+          403,
+          57
+        ]
+      ]
+    }
+  ]
+}
