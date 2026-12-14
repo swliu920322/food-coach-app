@@ -9,7 +9,7 @@ jobs:
   unit:                      # 必须绿：你自己写的 tests/（每个闸门至少一条“改条件”测试）
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.13"
@@ -38,7 +38,7 @@ jobs:
   #         - { suite: week3a_acceptance, allow_fail: true }   # C2：28 passed
   #         - { suite: week4_acceptance, allow_fail: true }    # C3：33 passed
   #   steps:
-  #     - uses: actions/checkout@v4
+  #     - uses: actions/checkout@v7
   #     - uses: astral-sh/setup-uv@v7
   #       with: { python-version: "3.13" }
   #     - run: uv sync --locked
@@ -59,7 +59,7 @@ jobs:
   #   env:
   #     FC_PG_DSN: postgresql://postgres:ci-only-password@127.0.0.1:5432/foodcoach_test
   #   steps:
-  #     - uses: actions/checkout@v4
+  #     - uses: actions/checkout@v7
   #     - uses: astral-sh/setup-uv@v7
   #       with: { python-version: "3.13" }
   #     - run: uv sync --locked
