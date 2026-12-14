@@ -149,7 +149,7 @@ def run(question, call_model, registry, *, max_steps=6, tool_timeout_s=1.0, iden
                 key = (name, json.dumps(convert_to_float_recursive(args), sort_keys=True, ensure_ascii=False))
                 if key in seen:
                     record("duplicate_call", "重复调用")
-                    return _done(f"重复调用工具{name}", "duplicate_call", step, trace, facts)
+                    return _done(None, "duplicate_call", step, trace, facts)
                 seen.add(key)
                 try:
                     result = _call_with_timeout(registry[name]["fn"], args, tool_timeout_s)

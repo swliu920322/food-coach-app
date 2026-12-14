@@ -126,3 +126,26 @@ def test_redact_failure_logs_empty_args():
     assert r["facts"][0]["kcal"] == 143
     assert log[0]["args"] == {}
     assert log[0]["outcome"] == "ok"
+
+
+def test_duplicate_stop_keeps_the_valid_result_and_does_not_leak_an_internal_message():
+    """实验里发现：模型拿到结果后又查了一次同样的调用，循环停下，用户却只看到一句内部提示。
+    要求：停下时 facts 里仍有那次成功的结果；answer 不是写给开发者看的话（None，由调用方按 stop_reason 决定对用户说什么）。"""
+    m = Fake([call("lookup_food", {"name": "鸡蛋", "grams": 5000}, "a"),
+              call("lookup_food", {"name": "鸡蛋", "grams": 5000}, "b"), say("x")])
+    r = run(m)
+    print(r)
+    assert r["stop_reason"] == "duplicate_call"
+    assert len(r["facts"]) == 1 and r["facts"][0]["grams"] == 5000
+    assert r["answer"] is None
+
+
+def test_duplicate_stop_after_a_failed_call_also_has_no_internal_message():
+    """第一次调用抛了异常（facts 里没有结果），模型原样重试：停下时 answer 同样是 None。"""
+    def boom(x):
+        raise ValueError("secret internal detail")
+    reg, _ = probe(boom)
+    m = Fake([call("probe", {"x": 1}, "a"), call("probe", {"x": 1}, "b"), say("x")])
+    r = run(m, reg)
+    assert r["stop_reason"] == "duplicate_call"
+    assert r["facts"] == [] and r["answer"] is None
