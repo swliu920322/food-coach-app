@@ -1,5 +1,10 @@
-"""营养库和食材数据（FOODS、ALIASES、compute）。
-
-依赖规则：不导入包内别的模块。
-还没有内容：每块过闸门后闭卷重写进这里。
+"""营养库和营养计算（来自第 1 周的学习稿，不是闭卷重写的内容，直接用）。
+对外只暴露：NUTRIENTS、ALIASES、FOODS（食物名 → 每百克营养）、compute。
 """
+from pathlib import Path
+
+from .nutrition import ALIASES, NUTRIENTS, compute, load_foods
+
+FOODS = load_foods(Path(__file__).parent / "foods.csv")
+
+__all__ = ["ALIASES", "FOODS", "NUTRIENTS", "compute"]
