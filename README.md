@@ -13,14 +13,15 @@
 ## 复跑
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
-python -m pip install -r requirements.txt
-PYTHONPATH=backend python -m pytest -q tests
+uv sync                # 按 uv.lock 建 .venv，并把项目装成可编辑模式（相当于 pip install -e .）
+uv run pytest -q       # 不用设 PYTHONPATH
+# 没有 uv 也行：python -m venv .venv && . .venv/bin/activate && pip install -e . pytest && pytest -q
 ```
 
 ## 结构
 
 ```
+pyproject.toml / uv.lock   依赖和打包（两个都要提交；锁文件让别人装出同样的版本）
 backend/food_coach/   data · tools · agent · rag · evals · models · parsing · confirm · api
 backend/scripts/      命令行脚本
 backend/migrations/   数据库迁移
