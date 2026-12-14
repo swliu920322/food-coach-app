@@ -27,6 +27,7 @@ backend/scripts/      命令行脚本
 backend/migrations/   数据库迁移
 tests/                你自己写的测试（CI 跑的就是它）
 docs/                 验收记录、评测、决策记录、失败案例、周报链接
+                      design.md：产品与设计说明（场景、六步流程、数据取舍、接口、现状对照）；archive/ 是 2026-11-29 的原始需求和设计文档
 ```
 
 ## 来源与署名

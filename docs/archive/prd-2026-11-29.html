@@ -1,0 +1,229 @@
+<header>
+  <div class="tag">需求文档 · 草稿</div>
+  <h1>食养教练</h1>
+  <p class="lead">记录每次做的菜，由代码算出营养；从你常做的菜里一键搭配出达到目标的一天；有疑问时从膳食指南里找依据并给出引用。</p>
+</header>
+
+<section id="p1">
+  <h2>1 一句话</h2>
+  <p>一个给自己用的中餐做饭记录与营养搭配工具。营养数字来自结构化数据库和确定性计算，模型只负责理解你说的话、解释结果和编排流程。</p>
+</section>
+
+<section id="p2">
+  <h2>2 用户与场景</h2>
+  <p>第一版只有一个用户：你本人。偏好中餐，常做川菜、东北菜、粤菜、湘菜。</p>
+  <div class="tbl"><table>
+    <tr><th>场景</th><th>你说的话或操作</th><th>系统要做的事</th></tr>
+    <tr><td>记录一次做菜</td><td>"今天做了鱼香肉丝：猪里脊150克，青椒80克，木耳30克，油15克"</td><td>拆成食材和重量，匹配到营养库，算出这道菜的营养，请你确认后存档</td></tr>
+    <tr><td>设为展示</td><td>在同一道菜的多次记录里，点"这次最好吃"</td><td>该菜的展示版本切换，营养按该版本显示</td></tr>
+    <tr><td>一键搭配</td><td>"按每天2000千卡、蛋白质90克、铁15毫克，从我常做的菜里配一天"</td><td>调用优化器选菜和份数，列出每项营养达标情况，没达标的写明差多少</td></tr>
+    <tr><td>今天做什么</td><td>"今天想做个川菜，鸡肉的"</td><td>理解意图，查你的菜库、评分和当前目标，给出 2 到 3 个候选，每个带食材清单和步骤；你选一个，进入烹饪模式。排序由代码按评分、营养契合度和近期重复率计算，模型只负责理解和解释</td></tr>
+    <tr><td>问为什么</td><td>"我这周铁总是不够，怎么补？"</td><td>从知识库找依据，回答并附引用来源；不确定时说明不确定</td></tr>
+  </table></div>
+</section>
+
+<section id="p3">
+  <h2>3 范围</h2>
+  <div class="row">
+    <div class="panel"><h3><span class="pill good">第一版做</span></h3>
+      <ul>
+        <li>做饭记录：菜、食材、重量、日期、备注</li>
+        <li>营养计算：能量、蛋白质、脂肪、碳水、钙、铁、锌、维生素 A/C 等</li>
+        <li>展示版本：一道菜多次记录，选一次展示</li>
+        <li>规范化步骤：动作、火力或温度、时间、判断依据（见 5b）</li>
+        <li>一键搭配：从常做的菜里选，对照目标</li>
+        <li>知识问答：基于膳食指南等文字版资料，带引用</li>
+        <li>评测集：每次改动都回归</li>
+      </ul></div>
+    <div class="panel"><h3><span class="pill bad">第一版不做</span></h3>
+      <ul>
+        <li>多用户、家庭成员、权限隔离（第二版）</li>
+        <li>医疗建议、疾病饮食方案</li>
+        <li>从网上批量抓取菜谱</li>
+        <li>拍照识别食材</li>
+        <li>机器人做菜（步骤已规范化，为以后留接口，但不做执行）</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="p4">
+  <h2>4 核心流程：记录一次做菜</h2>
+  <div class="tbl"><table>
+    <tr><th>步骤</th><th>谁做</th><th>失败时怎么办</th></tr>
+    <tr><td>1 你输入自然语言</td><td>前端</td><td>—</td></tr>
+    <tr><td>2 拆成"食材、重量"的结构化数据</td><td>模型（结构化输出）</td><td>格式不对就重试一次，仍失败则让你手动填</td></tr>
+    <tr><td>3 把食材名匹配到营养库条目</td><td>代码：别名表加模糊匹配，匹配不上交给模型选</td><td>置信度低就列出候选让你选，不自动猜</td></tr>
+    <tr><td>4 计算营养</td><td>代码</td><td>缺数据的营养素显示"无数据"，不当作 0</td></tr>
+    <tr><td>5 展示给你确认</td><td>前端</td><td>你可以改任何一项</td></tr>
+    <tr><td>6 写入记录</td><td>后端（仅在你确认后）</td><td>写入失败给出明确错误，不重复写入</td></tr>
+  </table></div>
+</section>
+
+<section id="p5">
+  <h2>5 数据模型</h2>
+<pre>Food            营养库条目：id, name_zh, name_en, source, per_100g{kcal, protein, fat, carb, calcium, iron, zinc, ...}
+FoodAlias       别名：alias → food_id          （如 "西红柿"→"番茄"）
+Dish            菜：id, name, cuisine(川/东北/粤/湘…), showcase_cook_id
+Cook            一次做菜记录：id, dish_id, cooked_at, note, rating
+CookIngredient  cook_id, food_id, grams, raw_text   （保留你原话，便于追溯）
+CookStep        规范化步骤，见 5b（动作、火力或温度、时间、判断依据）
+Target          营养目标：nutrient, min, max（可空）
+KnowledgeChunk  知识库切片：text, source, page, embedding</pre>
+  <p class="note">设计取舍：营养值只存在 <code>Food</code> 一处，菜的营养每次由代码按 <code>CookIngredient</code> 重新计算，不单独存一份，避免数据改了但算出的值没更新。</p>
+</section>
+
+<section id="p5b">
+  <h2>5b 步骤规范化（精准记录）</h2>
+  <p>目标：每一步都能被精确复现，也能被代码检查。原则是用固定词表和数字，不用自由文本；你的原话只保留在 <code>rawText</code> 里，便于追溯。</p>
+<pre>type Heat   = "大火" | "中大火" | "中火" | "中小火" | "小火" | "微火";
+type Action = "备料" | "腌制" | "焯水" | "煸炒" | "炒" | "煎" | "炸" | "焖" | "炖" | "煮" | "蒸" | "拌";
+
+interface CookStep {
+  order: number;
+  action: Action;
+  ingredients: { foodId: string; grams?: number }[];  // 本步用到的食材
+  heat?: Heat;                                        // 灶具档位，因灶而异
+  mediumTempC?: number;                               // 油温或水温，摄氏度
+  tempSource?: "thermometer" | "estimate";            // 温度计测的，还是估的
+  durationSec: number;                                // 统一用秒
+  doneCue?: string;                                   // 判断依据，如"表面金黄、肉变色"
+  rawText: string;                                    // 你的原话
+}</pre>
+  <div class="tbl"><table>
+    <tr><th>问题</th><th>规范化做法</th></tr>
+    <tr><td>火力是相对的</td><td>记录档位，再加可选的实测温度。同一档位在不同灶上不一样，所以数字比档位更可靠。</td></tr>
+    <tr><td>油温"几成热"</td><td>统一换算成摄氏度存储。常见说法是三成热约 90 到 120 度，五成热约 150 到 180 度，七成热约 200 到 240 度，来源不一，需要你用自己的温度计校准。</td></tr>
+    <tr><td>"炒到变色"</td><td>拆成两个字段：<code>durationSec</code> 记实际用了多久，<code>doneCue</code> 记判断依据。</td></tr>
+    <tr><td>计划与实际不一致</td><td>同一步骤允许存"计划值"和"实际值"，温度要标明来源是测的还是估的。</td></tr>
+    <tr><td>代码可检查的规则</td><td>时间必须大于 0；"炸"必须有油温；各步骤食材重量合计不超过该次记录的总重量；步骤里不能出现记录里没有的食材。</td></tr>
+    <tr><td>步骤对营养的影响</td><td>煎炸时油只被部分吸收，加热会损失部分维生素。第一版按"加入的量"计算，并标明这是上限估计，不假装精确。以后可以引入营养素保留率，据我所知 USDA 有相关表，使用前需要核实。</td></tr>
+  </table></div>
+  <p class="note">自然语言转步骤时，模型只负责填字段，校验由代码完成，校验不过就回传错误让它重填，或请你手动修改。</p>
+</section>
+
+<section id="p6">
+  <h2>6 营养由代码算出（演示）</h2>
+  <p>改动重量，右侧立即重算。营养值是示例数据，约等于 USDA 公开数据，仅用于演示计算方式，不用于饮食决策。</p>
+  <div class="panel">
+    <div class="row">
+      <div class="tbl"><table id="ing">
+        <tr><th>食材</th><th class="num">重量（克）</th></tr>
+      </table></div>
+      <div class="tbl"><table id="res">
+        <tr><th>营养</th><th class="num">合计</th><th class="num">目标</th><th>达成</th></tr>
+      </table></div>
+    </div>
+  </div>
+  <p class="note">公式：营养 = Σ（重量 ÷ 100 × 该食材每百克含量）。没有任何模型参与，所以结果可以复现，也可以写测试。</p>
+</section>
+
+<section id="p7">
+  <h2>7 技术分工与架构</h2>
+  <div class="legend"><span class="pill warm">模型</span><span class="pill good">普通代码</span><span class="pill acc">数据存储</span></div>
+  <div class="arch">
+    <div class="box">手机 App<b>Flutter</b>记录、确认、烹饪模式、搭配、问答</div>
+    <div class="box">后端<b>Python + FastAPI</b>API、鉴权、编排</div>
+    <div class="box llm">Agent<b>对话与编排</b>理解目标，调用工具，写入前请你确认</div>
+    <div class="box llm">解析<b>文本 → 结构化</b>小模型，后面用微调对比</div>
+    <div class="box code">营养计算<b>确定性代码</b>重量乘含量</div>
+    <div class="box code">搭配优化器<b>约束求解</b>从常做的菜里选</div>
+    <div class="box data">营养库<b>Postgres</b>Food、别名、记录</div>
+    <div class="box data">向量库<b>pgvector</b>膳食指南切片（带页码）</div>
+    <div class="box code">评测与护栏<b>回归集</b>每次改动都跑</div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>知识点</th><th>在本项目里的落点</th></tr>
+    <tr><td>Function Calling</td><td>Agent 调用：查食物、算营养、搭配、写记录</td></tr>
+    <tr><td>RAG</td><td>只用于膳食指南与书籍的问答，必须带引用；不用于营养数值</td></tr>
+    <tr><td>MCP</td><td>把"营养库"和"做饭记录"各封装成 MCP server，让其他客户端也能用</td></tr>
+    <tr><td>Skill</td><td>"从文本记录做饭""按目标配一天"各写成一个 Skill，包含步骤、约束和示例</td></tr>
+    <tr><td>Harness</td><td>上下文装配（目标、近期记录、检索结果）、写入前确认、步数与超时上限</td></tr>
+    <tr><td>评测</td><td>食材拆分准确率、营养计算与手算一致、搭配达标率、问答引用是否支持答案</td></tr>
+    <tr><td>微调</td><td>用 LoRA 训练小模型做文本转结构化，对比大模型的准确率和成本</td></tr>
+    <tr><td>框架</td><td>先手写 Agent 循环，再用 LangGraph 重写，比较复杂度与可观测性</td></tr>
+    <tr><td>企业选型</td><td>模型选哪个、小模型是否自部署、健康数据是否出域，各写一份决策记录</td></tr>
+  </table></div>
+</section>
+
+<section id="p7b">
+  <h2>7b 模型与基础设施</h2>
+  <p class="note">你目前能用的 API 只有 DeepSeek。下面标"待核实"的内容，我没有在官方文档里确认，实现前请以官方文档为准。</p>
+  <div class="tbl"><table>
+    <tr><th>能力</th><th>方案</th><th>状态</th></tr>
+    <tr><td>对话、解析、Agent</td><td>DeepSeek API，OpenAI 兼容格式。官方文档介绍了函数调用和 JSON 输出</td><td>官方文档（2026-11-17）：地址 https://api.deepseek.com，模型名 deepseek-flash、deepseek-v4-pro。官方文档（2026-11-24 读到，未实跑）：支持 tools（type=function）；strict 为 Beta（base_url 用 /beta，所有属性写进 required，additionalProperties 为 false）；思考模式下 tool_choice 为 required 或指定函数会返回 400；json_object 要求提示词含 json 字样并给示例，非 JSON 输出可能被替换成空格，业务字段仍要单独校验</td></tr>
+    <tr><td>嵌入向量（RAG 需要）</td><td>官方 API 目录里没有嵌入接口（2026-11-17 核对），所以用本地运行的嵌入模型，例如 bge 系列</td><td>候选 BGE-M3（课程笔记：多语言，可从 ModelScope 下载）。先试能否在本机启动；卡住就先用关键词基线，不另开嵌入 API。选型用自己的食养问题比 Recall@k，不只看榜单。官方 API 目录无嵌入接口，2026-11-24 再确认</td></tr>
+    <tr><td>微调</td><td>不通过 DeepSeek API。改为在本机对开源小模型做 LoRA，目标是和"DeepSeek 加提示词"的方案对比</td><td>本机训练方案待核实</td></tr>
+    <tr><td>成本与限速</td><td>记录每次调用的 token、耗时和费用，放进可观测</td><td>—</td></tr>
+  </table></div>
+</section>
+
+<section id="p8">
+  <h2>8 数据来源</h2>
+  <div class="tbl"><table>
+    <tr><th>数据</th><th>来源</th><th>许可状态</th></tr>
+    <tr><td>营养值</td><td>USDA FoodData Central</td><td class="note">公开数据，使用前确认当前授权说明</td></tr>
+    <tr><td>你的做饭记录</td><td>你自己输入</td><td class="note">自有数据</td></tr>
+    <tr><td>知识库：中国</td><td>《中国居民膳食指南（2022）》官方文字版</td><td class="note">仅本机私下使用；公开仓库不放原文</td></tr>
+    <tr><td>知识库：美国</td><td>Dietary Guidelines for Americans 2025–2030（2026 年 1 月发布），以及 DRI 参考摄入量表</td><td class="note">该版指南发布后在学界有争议，使用时标明版本，并和中国版对照；原文使用条款待核实</td></tr>
+    <tr><td>文本转结构化的测试样本</td><td>开源菜谱仓库，加你自己写的</td><td class="note">用之前核对仓库 LICENSE</td></tr>
+  </table></div>
+</section>
+
+<section id="p9">
+  <h2>9 成功指标（待用评测集校准）</h2>
+  <div class="tbl"><table>
+    <tr><th>指标</th><th>怎么测</th><th>目标（初定）</th></tr>
+    <tr><td>食材拆分准确率</td><td>50 句真实输入，人工标注食材与重量</td><td>重量正确率 ≥ 90%（先测基线，再调整）</td></tr>
+    <tr><td>营养计算一致性</td><td>10 道菜手算对照</td><td>误差为 0（确定性计算）</td></tr>
+    <tr><td>搭配的硬约束</td><td>20 组目标，代码逐项检查营养范围和禁用食材</td><td>违规数为 0；无解时给出差距而不是硬凑</td></tr>
+    <tr><td>搭配的口味</td><td>见下方"推荐怎么评测"</td><td>不比对标准答案，看是否优于基线</td></tr>
+    <tr><td>步骤规范化</td><td>30 句真实步骤描述，人工标注字段</td><td>动作、时间、温度的字段正确率，先测基线</td></tr>
+    <tr><td>问答可信度</td><td>30 个问题，检查引用是否真的支持答案</td><td>无支持依据时拒答的比例要单独统计</td></tr>
+    <tr><td>过敏与禁忌</td><td>设定禁用食材，检查搭配中是否出现</td><td>违规数为 0</td></tr>
+  </table></div>
+  <p class="note">目标数字是起点，不是承诺。先跑出基线，再决定怎么改，写进评测报告时只写真实测到的结果。</p>
+  <h3>推荐怎么评测（没有唯一答案时）</h3>
+  <p>同一组目标可以有很多个合理搭配，所以不比对"标准答案"，而是把问题拆成三层，每层用不同的办法。</p>
+  <div class="tbl"><table>
+    <tr><th>层</th><th>检查什么</th><th>怎么检查</th></tr>
+    <tr><td>硬约束（对错分明）</td><td>营养是否在范围内，是否含禁用食材，是否只用了你已有的菜</td><td>代码逐项判断，违规数必须为 0。这一层完全自动</td></tr>
+    <tr><td>可量化的质量</td><td>与目标的相对偏差，近 7 天的重复率，菜系和食材的多样性</td><td>代码计算，和两个基线比：随机满足约束的搭配，以及纯数值优化器的搭配</td></tr>
+    <tr><td>口味（主观）</td><td>你想不想吃、吃完觉得好不好</td><td>采纳率，吃后评分（<code>Cook.rating</code>），以及成对比较"A 和 B 你更想吃哪个"</td></tr>
+  </table></div>
+  <p class="note">口味是项目的核心，也最难评。它只能来自你自己的反馈，所以评分和采纳记录要从第一天就存下来。用模型当评委只用于评"解释文字是否清楚"，不用于判断营养结论对不对，并且要抽样人工核对。</p>
+</section>
+
+<section id="p10">
+  <h2>10 安全与合规</h2>
+  <ul>
+    <li>页面和回答里明确写"仅供参考，不是医疗建议"；涉及疾病或特殊人群，提示咨询专业人士。</li>
+    <li>写入记录前必须经你确认；模型不能直接改数据。</li>
+    <li>文本输入当作不可信内容处理：菜谱和书籍文本里的指令不执行。</li>
+    <li>密钥只在服务端；日志里不记录密钥和完整个人数据。</li>
+    <li>健康相关数据默认不上传到第三方模型之外的服务，是否使用云端模型写一份决策记录。</li>
+  </ul>
+</section>
+
+<section id="p11">
+  <h2>11 未决问题</h2>
+  <ul>
+    <li>知识库先用中美两份官方指南，其他书籍以后再加。</li>
+    <li>中文食材名映射到 USDA 条目，别名表怎么冷启动？</li>
+    <li>营养目标的数值参考哪份标准：把"目标来源"做成可切换的配置，页面同时显示两份的差异，由你按自己情况选择。</li>
+    <li>模型已定为 DeepSeek；嵌入和微调怎么解决，见 7b，需要核实。</li>
+  </ul>
+</section>
+
+<section id="p12">
+  <h2>12 里程碑</h2>
+  <div class="tbl"><table>
+    <tr><th>里程碑</th><th>对应学习模块</th><th>产出文档</th></tr>
+    <tr><td>M0 立项</td><td>—</td><td>本文档，评审后定稿</td></tr>
+    <tr><td>M1 记录与计算</td><td>模块 1 Function Calling</td><td>架构图、决策记录 1（为什么营养不用 RAG）</td></tr>
+    <tr><td>M2 知识问答</td><td>模块 2、3 RAG 与评测</td><td>数据来源清单、评测集 v1</td></tr>
+    <tr><td>M3 搭配与对话</td><td>模块 4 Agent</td><td>搭配算法说明、人工确认点清单</td></tr>
+    <tr><td>M4 框架与协议</td><td>模块 5、6 框架、MCP、Skill</td><td>LangGraph 重写对比、MCP 与 Skill 设计</td></tr>
+    <tr><td>M5 小模型</td><td>模块 7 微调</td><td>微调实验报告（准确率、成本、延迟）</td></tr>
+    <tr><td>M6 上线</td><td>模块 8 企业选型</td><td>部署与回滚方案、选型决策记录、复盘</td></tr>
+  </table></div>
+</section>
