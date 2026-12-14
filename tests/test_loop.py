@@ -1,6 +1,6 @@
 """工具调用循环：每条对应闸门要讲的一件事。哪条红，就是那一条没做到。"""
 import time
-
+import json
 from food_coach import tools
 from food_coach.agent import loop
 
@@ -30,7 +30,7 @@ def test_bad_args_are_not_executed_and_error_goes_back_to_model():
     r = run(m, reg)
     assert box["n"] == 0 and r["facts"] == []
     t = tool_message(m)
-    assert t["role"] == "tool" and t["tool_call_id"] == "c1"      # 被拒的调用也要回传一条带 id 的 tool 消息
+    assert t["role"] == "tool" and t["tool_call_id"] == "c1"  # 被拒的调用也要回传一条带 id 的 tool 消息
 
 
 def test_unknown_tool_is_rejected_not_crashed():
@@ -62,8 +62,10 @@ def test_slow_tool_returns_on_time():
 
 def test_tools_own_timeout_error_is_a_tool_failure_not_a_tool_timeout():
     """Python 3.13 里 concurrent.futures.TimeoutError 就是内置 TimeoutError：别把工具自己抛的当成“等待超时”。"""
+    
     def boom(x):
         raise TimeoutError("inside the tool")
+    
     reg, _ = probe(boom)
     m = Fake([call("probe", {"x": 1}), say("x")])
     r = run(m, reg)
@@ -73,7 +75,54 @@ def test_tools_own_timeout_error_is_a_tool_failure_not_a_tool_timeout():
 def test_tool_exception_only_returns_the_type_name():
     def boom(x):
         raise ValueError("secret internal detail")
+    
     reg, _ = probe(boom)
     m = Fake([call("probe", {"x": 1}), say("x")])
     run(m, reg)
     assert "secret" not in tool_message(m)["content"] and "ValueError" in tool_message(m)["content"]
+
+
+def test_loop_without_redact():
+    """不传 redact 也能跑通。"""
+    m = Fake([call("lookup_food", {"name": "鸡蛋", "grams": 100}), say("好了")])
+    make_registry = tools.make_registry()
+    make_registry["lookup_food"]["redact"] = None
+    log = []
+    r = run(m, make_registry, log=log.append)
+    assert r["stop_reason"] == "final"
+    assert r["facts"][0]["kcal"] == 143
+    assert log[0]["args"] == {}
+
+
+def test_extra_field_no_record():
+    m = Fake([call("lookup_food", {"name": "鸡蛋", "grams": 100, "extra": "x"}), say("好了")])
+    log = []
+    r = run(m, tools.make_registry(), log=log.append)
+    assert r["facts"] == []
+    assert log[0]["outcome"] == "rejected" and log[0]["summary"] == "参数未通过校验"
+
+
+def test_log_failure_does_not_stop_run():
+    m = Fake([call("lookup_food", {"name": "鸡蛋", "grams": 100}), say("好了")])
+    
+    def bad_log(entry):
+        raise RuntimeError("log down")
+    r = run(m, tools.make_registry(), log=bad_log)
+    assert r["stop_reason"] == "final"
+    assert r["facts"][0]["kcal"] == 143
+
+
+def test_redact_failure_logs_empty_args():
+    m = Fake([call("lookup_food", {"name": "鸡蛋", "grams": 100}), say("好了")])
+    log = []
+    make_registry = tools.make_registry()
+    
+    def redact(args):
+        raise Exception("Redact error")
+    
+    make_registry["lookup_food"]["redact"] = redact
+    r = run(m, make_registry, log=log.append)
+    assert r["stop_reason"] == "final"
+    assert r["facts"][0]["kcal"] == 143
+    assert log[0]["args"] == {}
+    assert log[0]["outcome"] == "ok"
