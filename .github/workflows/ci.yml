@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.13"
           enable-cache: true
@@ -39,7 +39,7 @@ jobs:
   #         - { suite: week4_acceptance, allow_fail: true }    # C3：33 passed
   #   steps:
   #     - uses: actions/checkout@v4
-  #     - uses: astral-sh/setup-uv@v10
+  #     - uses: astral-sh/setup-uv@v7
   #       with: { python-version: "3.13" }
   #     - run: uv sync --locked
   #     - run: uv run pytest -q tests/acceptance/${{ matrix.suite }}
@@ -60,7 +60,7 @@ jobs:
   #     FC_PG_DSN: postgresql://postgres:ci-only-password@127.0.0.1:5432/foodcoach_test
   #   steps:
   #     - uses: actions/checkout@v4
-  #     - uses: astral-sh/setup-uv@v10
+  #     - uses: astral-sh/setup-uv@v7
   #       with: { python-version: "3.13" }
   #     - run: uv sync --locked
   #     - run: uv run pytest -q tests/db
